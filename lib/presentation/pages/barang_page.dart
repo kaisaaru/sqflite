@@ -1,5 +1,6 @@
 // ignore: deprecated_member_use
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:get/get.dart';
 import 'package:sqflite_app/model/barang.dart';
 import 'package:sqflite_app/presentation/controller/barang_controller.dart';
@@ -46,6 +47,7 @@ class BarangPage extends StatelessWidget {
                   controller: hargaController,
                   decoration: const InputDecoration(labelText: "Harga"),
                   keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   validator: (value) {
                     if (value == null || int.tryParse(value.trim()) == null) {
                       return "Harga harus berupa angka";
@@ -57,6 +59,7 @@ class BarangPage extends StatelessWidget {
                   controller: stokController,
                   decoration: const InputDecoration(labelText: "Stok"),
                   keyboardType: TextInputType.number,
+                  inputFormatters: [FilteringTextInputFormatter.digitsOnly],
                   validator: (value) {
                     if (value == null || int.tryParse(value.trim()) == null) {
                       return "Stok harus berupa angka";
